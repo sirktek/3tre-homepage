@@ -1,0 +1,74 @@
+// Site-specific styles, layered on top of the theme's bootstrap.min.css.
+// Add custom overrides here; Vite compiles this to static/assets/css/.
+
+:root {
+  --tre-color-1: #801900;
+  --tre-color-2: #ffff00;
+  --tre-color-3: #99ff66;
+  --tre-color-4: #996600;
+  --tre-accent: var(--tre-color-1);
+}
+
+// Cascadia Code Semibold Italic — bundled locally by Vite (see assets/fonts/).
+@font-face {
+  font-family: 'Cascadia Code';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/CascadiaCode-SemiBoldItalic.ttf') format('truetype');
+}
+
+// Shared "wordmark" glyph styling (Cascadia Code Semibold Italic + dark outline
+// and soft drop shadow so each brand color reads on a light background).
+@mixin tre-glyph {
+  font-family: 'Cascadia Code', monospace;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-block;
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.55),
+    -1px 1px 0 rgba(0, 0, 0, 0.55),
+    1px -1px 0 rgba(0, 0, 0, 0.55),
+    -1px -1px 0 rgba(0, 0, 0, 0.55),
+    2px 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+// "3TRE" wordmark — each character at its own size: 3=40, T=48, R=36, E=40.
+.site-logo {
+  margin: 1rem 0;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  span { @include tre-glyph; }
+
+  span:nth-child(1) { font-size: 40px; color: var(--tre-color-1); }
+  span:nth-child(2) { font-size: 48px; color: var(--tre-color-2); }
+  span:nth-child(3) { font-size: 36px; color: var(--tre-color-3); }
+  span:nth-child(4) { font-size: 40px; color: var(--tre-color-4); }
+}
+
+// Big "404" wordmark on the not-found page — same style as the logo.
+.big-404 {
+  margin: 2rem 0;
+
+  span {
+    @include tre-glyph;
+    font-size: 120px;
+  }
+
+  span:nth-child(1) { color: var(--tre-color-1); }
+  span:nth-child(2) { color: var(--tre-color-2); }
+  span:nth-child(3) { color: var(--tre-color-3); }
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 1rem;
+  border-top: 2px solid var(--tre-accent);
+  font-size: 0.9rem;
+}
+

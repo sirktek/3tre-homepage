@@ -1,0 +1,17 @@
+baseURL = "/"
+languageCode = "en-us"
+title = "3TRE"
+theme = "hugo-shopping-product-catalogue-simple"
+
+[permalinks]
+  [permalinks.section]
+    products = "/produkter/"
+  [permalinks.page]
+    products = "/produkter/:contentbasename/"
+  [permalinks.taxonomy]
+    categories = "/kategorier/"
+  [permalinks.term]
+    categories = "/kategorier/:slug/"
+
+[params]
+description = "3TRE fokuserer på bruk av tre i de ting du finner her, fortrinnsvis basert på skandinaviske tresorter.  Gran, furu og bjørk er dominerende."

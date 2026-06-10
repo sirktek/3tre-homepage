@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+    {{ partial "head.html" . }}
+    {{/* Vite-built site assets (run `yarn vite:build`; output lands in static/assets). */}}
+    {{ $manifest := "static/assets/.vite/manifest.json" }}
+    {{ if (os.FileExists $manifest) }}
+        {{ $data := os.ReadFile $manifest | transform.Unmarshal }}
+        {{ with index $data "js/main.js" }}
+            {{ with .css }}{{ range . }}
+    <link rel="stylesheet" href="{{ (printf "assets/%s" .) | absURL }}">{{ end }}{{ end }}
+        {{ end }}
+    {{ end }}
+</head>
+<body>
+    {{ block "main" . }}
+    {{ end }}
+    {{ partial "site-footer.html" . }}
+    {{ partial "scripts.html" . }}
+    {{/* Vite-built site script */}}
+    {{ $manifest := "static/assets/.vite/manifest.json" }}
+    {{ if (os.FileExists $manifest) }}
+        {{ $data := os.ReadFile $manifest | transform.Unmarshal }}
+        {{ with index $data "js/main.js" }}
+    <script type="module" src="{{ (printf "assets/%s" .file) | absURL }}"></script>
+        {{ end }}
+    {{ end }}
+</body>
+</html>

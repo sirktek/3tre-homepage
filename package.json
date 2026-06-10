@@ -1,0 +1,33 @@
+{
+  "name": "tre-homepage",
+  "version": "1.0.0",
+  "description": "TRE product catalogue site (Hugo + Vite)",
+  "engines": {
+    "node": "^22",
+    "yarn": "^4.7.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n vite,hugo -c magenta,cyan \"yarn vite:watch\" \"yarn hugo:dev:watch\"",
+    "dev:hugo-only": "hugo server -D --disableFastRender --watch --poll 700ms",
+    "dev:full": "concurrently -k -n vite,hugo -c magenta,cyan \"yarn vite:watch\" \"yarn hugo:dev:watch\"",
+    "build": "vite build && hugo --gc --minify --cleanDestinationDir",
+    "preview": "hugo server",
+    "vite:dev": "vite",
+    "vite:watch": "vite build --watch",
+    "vite:build": "vite build",
+    "hugo:dev": "hugo server -D --disableFastRender --bind 0.0.0.0",
+    "hugo:dev:watch": "hugo server -D --disableFastRender --watch --poll 700ms",
+    "hugo:build": "hugo --gc --minify --cleanDestinationDir"
+  },
+  "hugo-bin": {
+    "buildTags": "extended"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "hugo-bin": "^0.148.0",
+    "sass": "^1.92.1",
+    "terser": "^5.44.0",
+    "vite": "^7.1.6"
+  },
+  "packageManager": "yarn@4.7.0"
+}

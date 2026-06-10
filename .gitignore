@@ -1,0 +1,17 @@
+.idea
+.hugo*
+.DS_Store
+Thumbs.db
+node_modules
+public/
+resources/
+.hugo_build.lock
+hugo_stats.json
+npm-debug.log
+package-lock.json
+.yarn/
+# Vite build output (generated into static/assets by `yarn vite:build`)
+static/assets/
+
+# Local-only source/working images (140MB) — site builds from static/
+raw_sources/
