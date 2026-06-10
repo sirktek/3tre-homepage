@@ -5,6 +5,10 @@
 {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
 <meta name="robots" content="all,follow">
 <meta name="googlebot" content="index,follow,snippet,archive">
-<link rel="shortcut icon" type="image/x-icon" href="{{ .Site.BaseURL }}img/favicon.ico">
+<link rel="icon" type="image/x-icon" href="{{ "img/favicon.ico" | absURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32.png" | absURL }}">
+<link rel="icon" type="image/png" sizes="512x512" href="{{ "img/favicon-512.png" | absURL }}">
+<link rel="apple-touch-icon" href="{{ "img/apple-touch-icon.png" | absURL }}">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
 <link rel="stylesheet" href="{{ "css/bootstrap.min.css" | absURL }}">

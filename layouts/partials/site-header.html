@@ -1,0 +1,4 @@
+<header class="site-header">
+    {{ partial "logo.html" . }}
+    {{ with .Site.Params.description }}<h4 class="site-tagline text-center">{{ . }}</h4>{{ end }}
+</header>

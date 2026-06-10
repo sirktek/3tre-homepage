@@ -1,27 +1,24 @@
 {{ define "main" }}
-<header>
-    {{ partial "logo.html" . }}
-    {{ with .Site.Params.description }}<h4 class="text-center">{{ . }}</h4>{{ end }}
-</header>
 <article class="container-fluid">
     <div class="row">
         <div class="col-12">
             {{ partial "products/common/site-main-nav.html" . }}
         </div>
     </div>
-    <div class="row align-items-start">
-        <div class="col-12 col-md-6 order-md-2">
+    <div class="row align-items-start product-single">
+        <div class="col-12 col-md-6 order-md-2 product-info">
             {{ partial "products/single/product-single-heading.html" . }}
-            <div class="d-none d-md-block">{{ .Content }}</div>
+            <div class="product-desc d-none d-md-block">{{ .Content }}</div>
+            {{ partial "produksjon.html" . }}
             {{ partial "bestilling.html" . }}
         </div>
-        <div class="col-12 col-md-6 order-md-1">
+        <div class="col-12 col-md-6 order-md-1 product-gallery">
             {{ range .Params.images }}
-            <img class="b-lazy img-fluid text-center" data-src="{{ . | absURL }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+            <img class="b-lazy product-gallery__img" data-src="{{ . | absURL }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ $.Title }}" />
             {{ end }}
         </div>
-        <div class="col-12 col-md-6 order-md-2 d-block d-md-none">
-            <p>{{ .Content }}</p>
+        <div class="col-12 order-md-2 product-desc d-block d-md-none">
+            {{ .Content }}
         </div>
     </div>
 </article>

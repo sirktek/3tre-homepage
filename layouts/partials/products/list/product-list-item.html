@@ -1,35 +1,37 @@
-<a class="col-6 col-lg-3" href="{{ .RelPermalink }}" style="color: inherit;">
-    <img class="b-lazy img-fluid text-center" data-src="{{ .Params.thumbnailImage | absURL }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-    <p class="text-left">
-        <span class="product-name" style="font-size: 1.25rem; font-weight: 500;">{{ .Params.title }}</span>
-        <br/>
-        <span style="font-size: 16px">
-            {{ if .Params.actualPrice }}
-                {{ $.Scratch.Set "minimumPrice" (.Params.actualPrice | string) }}
-            {{ else }}
-                {{ $.Scratch.Set "minimumPrice" "999999999999999"}}
-            {{ end }}
-            {{ if .Params.inStock }}
-                {{ $.Scratch.Set "inStock" (.Params.inStock | string) }}
-            {{ else }}
-                {{ $.Scratch.Set "inStock" "false" }}
-            {{ end }}
-            {{ range .Params.variants }}
-                {{ $variantActualPrice := (.actualPrice | replaceRE "[^0-9.]+" "" | float )  }}
-                {{ $actualPrice := ($.Scratch.Get "minimumPrice" | replaceRE "[^0-9.]+" "" | float) }}
-                {{ if lt $variantActualPrice $actualPrice }}
-                    {{ $.Scratch.Set "minimumPrice" (.actualPrice | string)}}
-                    {{ $.Scratch.Set "isMinimumVariantPrice" "true"}}
+<a class="product-card-link col-12 col-sm-6 col-lg-4" href="{{ .RelPermalink }}">
+    <article class="product-card">
+        <div class="product-card__media">
+            <img class="b-lazy" data-src="{{ .Params.thumbnailImage | absURL }}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ .Params.title }}" />
+        </div>
+        <div class="product-card__body">
+            <span class="product-name">{{ .Params.title }}</span>
+            <span class="product-meta">
+                {{ if .Params.actualPrice }}
+                    {{ $.Scratch.Set "minimumPrice" (.Params.actualPrice | string) }}
+                {{ else }}
+                    {{ $.Scratch.Set "minimumPrice" "999999999999999" }}
                 {{ end }}
-                {{ if .inStock }}
-                    {{ $.Scratch.Set "inStock" "true" }}
+                {{ if .Params.inStock }}
+                    {{ $.Scratch.Set "inStock" (.Params.inStock | string) }}
+                {{ else }}
+                    {{ $.Scratch.Set "inStock" "false" }}
                 {{ end }}
-            {{ end }}
-            {{ if ne ($.Scratch.Get "minimumPrice") "999999999999999" }}
-                {{ if eq ($.Scratch.Get "isMinimumVariantPrice") "true" }} From {{ end }}
-                {{ $.Scratch.Get "minimumPrice" }}
-            {{ end }}
-            {{ if not (eq ($.Scratch.Get "inStock") "true")}} <span class="font-weight-bold">— Sold Out</span> {{ end }}
-        </span>
-    </p>
+                {{ range .Params.variants }}
+                    {{ $variantActualPrice := (.actualPrice | replaceRE "[^0-9.]+" "" | float) }}
+                    {{ $actualPrice := ($.Scratch.Get "minimumPrice" | replaceRE "[^0-9.]+" "" | float) }}
+                    {{ if lt $variantActualPrice $actualPrice }}
+                        {{ $.Scratch.Set "minimumPrice" (.actualPrice | string) }}
+                        {{ $.Scratch.Set "isMinimumVariantPrice" "true" }}
+                    {{ end }}
+                    {{ if .inStock }}
+                        {{ $.Scratch.Set "inStock" "true" }}
+                    {{ end }}
+                {{ end }}
+                {{ if ne ($.Scratch.Get "minimumPrice") "999999999999999" }}
+                    <span class="product-price">{{ if eq ($.Scratch.Get "isMinimumVariantPrice") "true" }}Fra {{ end }}{{ $.Scratch.Get "minimumPrice" }}</span>
+                {{ end }}
+                {{ if not (eq ($.Scratch.Get "inStock") "true") }}<span class="product-stock product-stock--out">Utsolgt</span>{{ end }}
+            </span>
+        </div>
+    </article>
 </a>

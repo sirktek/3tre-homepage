@@ -1,0 +1,26 @@
+<h1 class="product-title">{{ .Title }}</h1>
+<p class="product-pricing">
+    {{ with .Params.comparePrice }}<span class="product-compare-price">{{ . }}</span>{{ end }}
+    {{ with .Params.actualPrice }}<span class="product-actual-price">{{ . }}</span>{{ end }}
+    {{ if .Params.inStock }}
+        <span class="product-stock product-stock--in">På lager</span>
+    {{ else }}
+        <span class="product-stock product-stock--out">Utsolgt</span>
+    {{ end }}
+</p>
+{{ with .Params.options }}
+<p class="product-options">
+    {{ range $index, $element := . }}
+    <span>{{ $index | humanize }}</span>
+    <select class="select-{{ $index }}">
+        {{ range $element }}<option>{{ . }}</option>{{ end }}
+    </select>
+    {{ end }}
+</p>
+{{ end }}
+<script>
+    var productActualPrice = {{ .Params.actualPrice | jsonify }};
+    var productComparePrice = {{ .Params.comparePrice | jsonify }};
+    var productInStock = {{ .Params.inStock }};
+    var productVariants = {{ .Params.variants | jsonify }};
+</script>
