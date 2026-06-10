@@ -6,7 +6,9 @@ import { resolve } from 'path'
 // A manifest is emitted so the Hugo layout can resolve the hashed filenames.
 export default defineConfig({
   root: 'assets',
-  base: '/assets/',
+  // Relative base so emitted asset URLs (e.g. @font-face src) resolve under any
+  // deploy path — root domain or a GitHub Pages project subpath.
+  base: './',
   build: {
     outDir: '../static/assets',
     emptyOutDir: true,
